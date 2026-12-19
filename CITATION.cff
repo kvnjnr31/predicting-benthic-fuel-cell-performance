@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, cite the paper it reproduces."
+authors:
+  - family-names: Joiner
+    given-names: Kevin L.
+title: "predicting-benthic-fuel-cell-performance"
+abstract: "Reproduction of the regression and prediction analysis in Joiner et al. (2020), RSC Advances."
+preferred-citation:
+  type: article
+  title: "Impact of sediment parameters in the prediction of benthic microbial fuel cell performance"
+  authors:
+    - family-names: Joiner
+      given-names: Kevin L.
+    - family-names: Tukeman
+      given-names: Gabriel L.
+    - family-names: Obraztsova
+      given-names: Anna Y.
+    - family-names: Arias-Thode
+      given-names: Yolanda Meriah
+  journal: "RSC Advances"
+  year: 2020
+  volume: 10
+  start: 26220
+  end: 26228
+  doi: "10.1039/d0ra03459b"
