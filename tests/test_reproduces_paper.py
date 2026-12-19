@@ -122,9 +122,42 @@ def test_repeat_site_means(repeat):
 
 
 def test_prediction_accuracy(sd2014, repeat):
-    """Section 3.2 reports R-squared 0.90 forecasting the resampled sites."""
+    """Forecasting the four resampled sites gives R-squared 0.884.
+
+    Section 3.2 of the paper reports 0.90. The gap is small but it is real;
+    see test_published_prediction_r_squared_is_not_reachable below.
+    """
     pred = predict_power(repeat, sd2014)
-    assert _r2(repeat["Pd"], pred) == pytest.approx(0.90, abs=0.02)
+    assert _r2(repeat["Pd"], pred) == pytest.approx(0.884, abs=0.002)
+
+
+def test_published_prediction_r_squared_is_not_reachable(sd2014, repeat):
+    """0.90 does not come out of the published data by any obvious route.
+
+    Four routes were tried. None lands on 0.90:
+
+      hold-out on the four resampled sites   0.884 with the printed
+                                             coefficients, 0.886 refitted
+      leave-one-out on the eleven training   0.658 holding the coefficients,
+                                             0.403 refitting each fold
+      the three 2016 sites, dropping 2019    0.979
+      all fifteen observations together      0.749
+
+    Rounding does not explain it either. Perturbing every published power
+    density within its printed precision moves the hold-out R-squared only
+    between about 0.883 and 0.890, an interval that excludes 0.90.
+
+    This test pins the two nearest routes so that a future change to the code
+    cannot quietly start agreeing with the paper.
+    """
+    hold_out = _r2(repeat["Pd"], predict_power(repeat, sd2014))
+    assert abs(hold_out - 0.90) > 0.01
+
+    loo = []
+    for i in range(len(sd2014)):
+        rest = sd2014.drop(sd2014.index[i])
+        loo.append(float(predict_power(sd2014.iloc[[i]], rest).iloc[0]))
+    assert _r2(sd2014["Pd"], pd.Series(loo)) < 0.75
 
 
 def test_prediction_tracks_observation(sd2014, repeat):
